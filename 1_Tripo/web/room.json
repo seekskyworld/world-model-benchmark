@@ -1,0 +1,433 @@
+{
+ "radius": 5.6,
+ "wall_h": 6.4,
+ "vault_h": 4.4,
+ "window": {
+  "y": 5.2622786764010865,
+  "w": 3.5,
+  "z0": 0.95,
+  "z1": 6.861111111111111
+ },
+ "door_angle": -59.99999999999999,
+ "placed": [
+  {
+   "name": "bed",
+   "model": "bed",
+   "depth_width_height": [
+    2.6,
+    1.858,
+    2.097
+   ],
+   "pos": [
+    -3.95,
+    -0.15,
+    0.0
+   ],
+   "face_deg": 0
+  },
+  {
+   "name": "chest",
+   "model": "chest",
+   "depth_width_height": [
+    0.806,
+    1.55,
+    0.758
+   ],
+   "pos": [
+    -2.23,
+    -0.15,
+    0.0
+   ],
+   "face_deg": 0
+  },
+  {
+   "name": "nightstand_s",
+   "model": "nightstand",
+   "depth_width_height": [
+    0.559,
+    0.542,
+    0.95
+   ],
+   "pos": [
+    -4.85,
+    -1.75,
+    0.0
+   ],
+   "face_deg": 0
+  },
+  {
+   "name": "nightstand_n",
+   "model": "nightstand",
+   "depth_width_height": [
+    0.559,
+    0.542,
+    0.95
+   ],
+   "pos": [
+    -4.8,
+    1.45,
+    0.0
+   ],
+   "face_deg": 0
+  },
+  {
+   "name": "chair_window",
+   "model": "chair_gothic",
+   "depth_width_height": [
+    0.712,
+    0.851,
+    1.7
+   ],
+   "pos": [
+    -2.0,
+    3.5,
+    0.0
+   ],
+   "face_deg": -61
+  },
+  {
+   "name": "desk",
+   "model": "desk",
+   "depth_width_height": [
+    0.807,
+    1.4,
+    1.542
+   ],
+   "pos": [
+    4.325,
+    2.703,
+    0.0
+   ],
+   "face_deg": 212
+  },
+  {
+   "name": "chair_desk",
+   "model": "chair_red",
+   "depth_width_height": [
+    0.666,
+    0.671,
+    1.3
+   ],
+   "pos": [
+    3.647,
+    2.279,
+    0.0
+   ],
+   "face_deg": 32
+  },
+  {
+   "name": "candelabra_e",
+   "model": "candelabra",
+   "depth_width_height": [
+    0.537,
+    0.521,
+    1.9
+   ],
+   "pos": [
+    2.347,
+    4.415,
+    0.0
+   ],
+   "face_deg": 242
+  },
+  {
+   "name": "candelabra_w",
+   "model": "candelabra",
+   "depth_width_height": [
+    0.537,
+    0.521,
+    1.9
+   ],
+   "pos": [
+    -4.532,
+    -2.113,
+    0.0
+   ],
+   "face_deg": 25
+  },
+  {
+   "name": "balustrade_0",
+   "model": "balustrade",
+   "depth_width_height": [
+    0.305,
+    1.77,
+    1.016
+   ],
+   "pos": [
+    -0.88,
+    5.062,
+    0.0
+   ],
+   "face_deg": -90
+  },
+  {
+   "name": "balustrade_1",
+   "model": "balustrade",
+   "depth_width_height": [
+    0.305,
+    1.77,
+    1.016
+   ],
+   "pos": [
+    0.88,
+    5.062,
+    0.0
+   ],
+   "face_deg": -90
+  },
+  {
+   "name": "chandelier",
+   "model": "chandelier",
+   "depth_width_height": [
+    2.62,
+    2.62,
+    2.6
+   ],
+   "pos": [
+    -0.6,
+    -0.1,
+    3.6
+   ],
+   "face_deg": 0
+  },
+  {
+   "name": "door",
+   "model": "door",
+   "depth_width_height": [
+    0.488,
+    2.021,
+    3.4
+   ],
+   "pos": [
+    2.775,
+    -4.806,
+    0.0
+   ],
+   "face_deg": 120.0
+  },
+  {
+   "name": "sconce_0",
+   "model": "sconce",
+   "depth_width_height": [
+    0.304,
+    0.472,
+    0.75
+   ],
+   "pos": [
+    -5.429,
+    1.154,
+    2.3
+   ],
+   "face_deg": 348
+  },
+  {
+   "name": "sconce_1",
+   "model": "sconce",
+   "depth_width_height": [
+    0.304,
+    0.472,
+    0.75
+   ],
+   "pos": [
+    -3.417,
+    4.373,
+    2.3
+   ],
+   "face_deg": 308
+  },
+  {
+   "name": "sconce_2",
+   "model": "sconce",
+   "depth_width_height": [
+    0.304,
+    0.472,
+    0.75
+   ],
+   "pos": [
+    2.941,
+    4.707,
+    2.3
+   ],
+   "face_deg": 238
+  },
+  {
+   "name": "sconce_3",
+   "model": "sconce",
+   "depth_width_height": [
+    0.304,
+    0.472,
+    0.75
+   ],
+   "pos": [
+    5.278,
+    -1.715,
+    2.3
+   ],
+   "face_deg": 162
+  },
+  {
+   "name": "sconce_4",
+   "model": "sconce",
+   "depth_width_height": [
+    0.304,
+    0.472,
+    0.75
+   ],
+   "pos": [
+    -0.964,
+    -5.466,
+    2.3
+   ],
+   "face_deg": 80
+  },
+  {
+   "name": "sconce_5",
+   "model": "sconce",
+   "depth_width_height": [
+    0.304,
+    0.472,
+    0.75
+   ],
+   "pos": [
+    -4.806,
+    -2.775,
+    2.3
+   ],
+   "face_deg": 30
+  },
+  {
+   "name": "painting_0",
+   "model": "painting",
+   "depth_width_height": [
+    0.125,
+    1.313,
+    1.7
+   ],
+   "pos": [
+    -5.436,
+    -0.959,
+    2.55
+   ],
+   "face_deg": 10
+  },
+  {
+   "name": "painting_1",
+   "model": "painting",
+   "depth_width_height": [
+    0.103,
+    1.081,
+    1.4
+   ],
+   "pos": [
+    4.522,
+    3.166,
+    2.7
+   ],
+   "face_deg": 215
+  },
+  {
+   "name": "painting_2",
+   "model": "painting",
+   "depth_width_height": [
+    0.073,
+    0.772,
+    1.0
+   ],
+   "pos": [
+    -3.694,
+    4.102,
+    2.5
+   ],
+   "face_deg": 312
+  },
+  {
+   "name": "painting_3",
+   "model": "painting",
+   "depth_width_height": [
+    0.088,
+    0.927,
+    1.2
+   ],
+   "pos": [
+    4.522,
+    -3.166,
+    2.7
+   ],
+   "face_deg": 145
+  }
+ ],
+ "lights": [
+  {
+   "name": "candelabra_e",
+   "pos": [
+    2.347357749938965,
+    4.414738178253174,
+    0.0
+   ]
+  },
+  {
+   "name": "candelabra_w",
+   "pos": [
+    -4.531538963317871,
+    -2.113091230392456,
+    0.0
+   ]
+  },
+  {
+   "name": "chandelier",
+   "pos": [
+    -0.6000000238418579,
+    -0.10000000149011612,
+    3.5999999046325684
+   ]
+  },
+  {
+   "name": "sconce_0",
+   "pos": [
+    -5.4287190437316895,
+    1.1539099216461182,
+    2.299999952316284
+   ]
+  },
+  {
+   "name": "sconce_1",
+   "pos": [
+    -3.4169211387634277,
+    4.373459815979004,
+    2.299999952316284
+   ]
+  },
+  {
+   "name": "sconce_2",
+   "pos": [
+    2.941051959991455,
+    4.706666946411133,
+    2.299999952316284
+   ]
+  },
+  {
+   "name": "sconce_3",
+   "pos": [
+    5.2783637046813965,
+    -1.7150442600250244,
+    2.299999952316284
+   ]
+  },
+  {
+   "name": "sconce_4",
+   "pos": [
+    -0.9637473821640015,
+    -5.4656829833984375,
+    2.299999952316284
+   ]
+  },
+  {
+   "name": "sconce_5",
+   "pos": [
+    -4.806440830230713,
+    -2.7750000953674316,
+    2.299999952316284
+   ]
+  }
+ ]
+}

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gothic Spire Bedchamber · Traditional 3D (Tripo + Opus 5.5) · Interactive</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: system-ui, sans-serif; }
+  #hint { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #fff; background: rgba(0,0,0,.65);
+          padding: 18px 24px; border-radius: 10px; text-align: center; line-height: 1.7; cursor: pointer; z-index: 10; }
+  #status { position: fixed; left: 12px; bottom: 10px; color: #ddd; font-size: 12px; text-shadow: 0 0 3px #000; z-index: 10; }
+  #cross { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: rgba(255,255,255,.6); pointer-events: none; }
+  #langBtn { position: fixed; top: 14px; right: 16px; z-index: 20; border: 1px solid rgba(255,255,255,.3); background: rgba(0,0,0,.55);
+             color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer; backdrop-filter: blur(6px); }
+  #langBtn:hover { background: rgba(0,0,0,.8); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="cross"></div>
+<button id="langBtn" type="button">中文</button>
+<div id="hint">Click to Explore<br>W A S D Move · Mouse Look · Shift Sprint · Space High Jump (onto bed) · Esc Exit</div>
+<div id="status">Loading…</div>
+<script>
+const __T = {
+  en: {
+    title: "Gothic Spire Bedchamber · Traditional 3D (Tripo + Opus 5.5) · Interactive",
+    btn: "中文",
+    hint: "Click to Explore<br>W A S D Move · Mouse Look · Shift Sprint · Space High Jump (onto bed) · Esc Exit",
+    loading: "Loading…",
+    fileStatus: "Cannot load 3D model over file://",
+    fileHint: "Cannot open HTML directly via double-click (browsers block 3D model loading under file://).<br><br>Double-click <code>start.command</code> (macOS) or <code>start_windows.bat</code> (Windows) in the root folder,<br>then open: <a href='http://127.0.0.1:8796/1_Tripo/web/index.html' style='color:#7dd3fc'>http://127.0.0.1:8796/1_Tripo/web/index.html</a>"
+  },
+  zh: {
+    title: "哥特塔顶卧室 · 传统建模（Tripo + Opus 5.5）· 试玩",
+    btn: "EN",
+    hint: "点击开始<br>W A S D 走动 · 鼠标转头 · Shift 跑 · 空格 高跳（可上床） · Esc 退出",
+    loading: "加载中…",
+    fileStatus: "无法在 file:// 下加载模型",
+    fileHint: "无法直接双击 HTML 打开（浏览器会拦截 file:// 下的 3D 模型加载）<br><br>请双击根目录 <code>start.command</code>（Windows 用 <code>start_windows.bat</code>）启动本地服务，<br>然后访问：<a href='http://127.0.0.1:8796/1_Tripo/web/index.html' style='color:#7dd3fc'>http://127.0.0.1:8796/1_Tripo/web/index.html</a>"
+  }
+};
+window.__lang = (() => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "zh" || q === "en") return q;
+  try { const s = localStorage.getItem("wmc_lang"); if (s === "zh" || s === "en") return s; } catch {}
+  return "en";
+})();
+window.__applyLang = function(lang) {
+  window.__lang = lang;
+  document.documentElement.lang = lang;
+  const d = __T[lang];
+  document.title = d.title;
+  const btn = document.getElementById("langBtn");
+  if (btn) btn.textContent = d.btn;
+  const hint = document.getElementById("hint");
+  const st = document.getElementById("status");
+  if (location.protocol === "file:") {
+    if (st) st.textContent = d.fileStatus;
+    if (hint) hint.innerHTML = d.fileHint;
+  } else {
+    if (hint) hint.innerHTML = d.hint;
+    if (st && st.textContent) st.textContent = d.loading;
+  }
+  try { localStorage.setItem("wmc_lang", lang); } catch {}
+};
+document.getElementById("langBtn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  window.__applyLang(window.__lang === "en" ? "zh" : "en");
+});
+window.__applyLang(window.__lang);
+</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { RectAreaLightUniformsLib } from "three/addons/lights/RectAreaLightUniformsLib.js";
+
+const params = new URLSearchParams(location.search);
+const meta = await (await fetch("./room.json")).json();
+const status = document.getElementById("status");
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = Number(params.get("exp") ?? 1.0);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05070a);
+scene.fog = new THREE.FogExp2(0x1a1410, 0.025);   // 轻微烟尘
+const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.05, 100);
+const EYE = 1.6;
+
+// Blender(Z 向上) → three(Y 向上)：(x, y, z) → (x, z, -y)
+const b2t = (x, y, z) => new THREE.Vector3(x, z, -y);
+
+// ---------- 灯光 ----------
+scene.add(new THREE.HemisphereLight(0x4a5a78, 0x3a2614, 0.35));
+RectAreaLightUniformsLib.init();
+const w = meta.window;
+const winLight = new THREE.RectAreaLight(0x6f9ad8, 14, w.w, w.z1 - w.z0);
+winLight.position.copy(b2t(0, w.y - 0.05, (w.z0 + w.z1) / 2));
+winLight.lookAt(0, (w.z0 + w.z1) / 2, 0);
+scene.add(winLight);
+
+const flameTex = (() => {
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const g = c.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, "rgba(255,240,200,1)"); gr.addColorStop(0.25, "rgba(255,170,60,0.7)"); gr.addColorStop(1, "rgba(255,120,20,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+})();
+const flames = [];
+function candleLight(pos, intensity, dist, shadow = false, glow = 0.35) {
+  const l = new THREE.PointLight(0xffa04a, intensity, dist, 1.6);
+  l.position.copy(pos);
+  if (shadow) { l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.002; l.shadow.radius = 4; }
+  scene.add(l);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, color: 0xffc070, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+  s.scale.setScalar(glow); s.position.copy(pos);
+  scene.add(s);
+  flames.push({ l, base: intensity, phase: Math.random() * 10 });
+}
+
+// ---------- 场景 ----------
+const blockers = [];   // 不能穿过的家具（XZ 平面上的矩形）
+const climbables = []; // 可跳上去的家具（床、床尾箱）
+const SOLID = /^(nightstand|chair|desk|candelabra|balustrade)/;
+const CLIMB = /^(bed|chest)/;
+const gltf = await new GLTFLoader().loadAsync("./room.glb", e => {
+  if (e.total) status.textContent = `${window.__lang === "zh" ? "加载中…" : "Loading…"} ${Math.round(e.loaded / e.total * 100)}%`;
+});
+const room = gltf.scene;
+room.traverse(o => {
+  if (o.isMesh) {
+    o.castShadow = !/^(chandelier|rib_|pilaster_|capital_|cornice|wall_arch|vault|wall|window_|win_column|tapestry|rug|floor)/.test(o.name); o.receiveShadow = true;
+    const m = o.material;
+    if (m && m.name === "stained_glass") { m.emissiveIntensity = 1.3; o.castShadow = false; }
+  }
+});
+scene.add(room);
+room.updateMatrixWorld(true);
+
+for (const child of room.children) {
+  const box = new THREE.Box3().setFromObject(child);
+  if (box.isEmpty()) continue;
+  if (SOLID.test(child.name)) blockers.push(box.clone().expandByScalar(0.25));
+  if (CLIMB.test(child.name)) climbables.push({ obj: child, box: box.clone().expandByScalar(0.18), isBed: /^bed/.test(child.name) });
+  // 在烛台类物体顶部放烛光
+  if (/^sconce_/.test(child.name)) {
+    const top = new THREE.Vector3((box.min.x + box.max.x) / 2, box.max.y - 0.12, (box.min.z + box.max.z) / 2);
+    const toCenter = new THREE.Vector3(-top.x, 0, -top.z).normalize().multiplyScalar(0.12);
+    candleLight(top.add(toCenter), 6, 7);
+  } else if (/^candelabra/.test(child.name)) {
+    candleLight(new THREE.Vector3((box.min.x + box.max.x) / 2, box.max.y - 0.05, (box.min.z + box.max.z) / 2), 1.2, 5, false, 0.25);
+  } else if (child.name === "chandelier") {
+    const c = new THREE.Vector3((box.min.x + box.max.x) / 2, box.min.y + 0.45, (box.min.z + box.max.z) / 2);
+    candleLight(c, 28, 16, true, 0.0001);
+    const r = Math.min(box.max.x - box.min.x, box.max.z - box.min.z) * 0.38;
+    for (let i = 0; i < 10; i++) {
+      const a = i / 10 * Math.PI * 2;
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, color: 0xffc070, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+      s.scale.setScalar(0.3); s.position.set(c.x + Math.cos(a) * r, c.y + 0.25, c.z + Math.sin(a) * r);
+      scene.add(s);
+    }
+  } else if (child.name === "desk" || /^nightstand/.test(child.name)) {
+    candleLight(new THREE.Vector3((box.min.x + box.max.x) / 2, box.max.y + 0.05, (box.min.z + box.max.z) / 2), 0.5, 3, false, 0.0001);
+  }
+}
+status.textContent = "";
+
+// ---------- 起点与控制 ----------
+const start = params.get("at")?.split(",").map(Number);   // ?at=x,y(Blender 平面坐标),朝向度数（0=北/窗）,俯仰
+const [sx, sy, sdeg, spitch] = start ?? [1.9, -3.7, 38, -4];
+camera.position.copy(b2t(sx, sy, EYE));
+let yaw = THREE.MathUtils.degToRad(sdeg ?? 0), pitch = THREE.MathUtils.degToRad(spitch ?? 0);
+const review = params.has("at");
+const R = meta.radius - 0.85;
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.55, 0.6, 0.85));
+composer.addPass(new OutputPass());
+
+const keys = new Set();
+addEventListener("keydown", e => keys.add(e.code));
+addEventListener("keyup", e => keys.delete(e.code));
+const hint = document.getElementById("hint");
+if (review) hint.remove();
+hint?.addEventListener("click", () => renderer.domElement.requestPointerLock());
+document.addEventListener("pointerlockchange", () => { if (hint) hint.style.display = document.pointerLockElement ? "none" : ""; });
+addEventListener("mousemove", e => {
+  if (document.pointerLockElement !== renderer.domElement) return;
+  yaw -= e.movementX * 0.0022;
+  pitch = Math.max(-1.45, Math.min(1.45, pitch - e.movementY * 0.0022));
+});
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
+});
+
+const rayDown = new THREE.Raycaster();
+const downDir = new THREE.Vector3(0, -1, 0);
+const rayOrig = new THREE.Vector3();
+
+// 返回某位置的可站立支撑高度；若撞墙/家具/高床头则返回 null 表示不可进入
+function getSupportY(x, z, foot) {
+  if (Math.hypot(x, z) > R) return null;
+  if (blockers.some(b => x > b.min.x && x < b.max.x && z > b.min.z && z < b.max.z)) return null;
+  let surf = 0;
+  for (const c of climbables) {
+    if (x > c.box.min.x && x < c.box.max.x && z > c.box.min.z && z < c.box.max.z) {
+      rayOrig.set(x, 2.5, z);
+      rayDown.set(rayOrig, downDir);
+      const hits = rayDown.intersectObject(c.obj, true);
+      let topY = c.isBed ? 0.82 : Math.min(c.box.max.y, 0.80);
+      if (hits.length) {
+        topY = hits[0].point.y;
+        if (topY > 1.28) return null; // 高耸床头板仍作为障碍
+      }
+      if (foot < topY - 0.18) return null; // 没跳够高时侧面挡住
+      if (topY > surf) surf = topY;
+    }
+  }
+  return surf;
+}
+
+// 跳跃：空格高跳，可轻松跳到床尾箱和床上
+const JUMP_SCALE = 1.6;   // 视线离地高度（场景单位）
+const GRAVITY = 9.8 * JUMP_SCALE / 1.6, JUMP_V = Math.sqrt(2 * GRAVITY * 0.85 * JUMP_SCALE);
+let footY = 0, jumpV = 0;
+addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  const ground = getSupportY(camera.position.x, camera.position.z, footY + 0.25) ?? 0;
+  if (footY <= ground + 0.03 && jumpV <= 0) jumpV = JUMP_V;
+});
+function stepJump(dt, ground) {
+  if (footY > ground || jumpV > 0) {
+    jumpV -= GRAVITY * dt;
+    footY += jumpV * dt;
+    if (footY <= ground) { footY = ground; jumpV = 0; }
+  } else if (footY < ground) {
+    footY = ground;
+    jumpV = 0;
+  }
+}
+window.__cam = camera;
+window.__getFootY = () => footY;
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  for (const f of flames) f.l.intensity = f.base * (0.9 + 0.1 * Math.sin(t * 7 + f.phase) * Math.sin(t * 3.1 + f.phase * 2));
+  camera.quaternion.setFromEuler(new THREE.Euler(pitch, yaw, 0, "YXZ"));
+  if (!review) {
+    const v = (keys.has("ShiftLeft") || keys.has("ShiftRight") ? 3.2 : 1.6) * dt;
+    const fwd = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+    const move = new THREE.Vector3();
+    if (keys.has("KeyW")) move.add(fwd); if (keys.has("KeyS")) move.sub(fwd);
+    if (keys.has("KeyD")) move.add(right); if (keys.has("KeyA")) move.sub(right);
+    if (move.lengthSq()) {
+      move.normalize().multiplyScalar(v);
+      const nx = camera.position.x + move.x;
+      if (getSupportY(nx, camera.position.z, footY) !== null) camera.position.x = nx;
+      const nz = camera.position.z + move.z;
+      if (getSupportY(camera.position.x, nz, footY) !== null) camera.position.z = nz;
+    }
+    const ground = getSupportY(camera.position.x, camera.position.z, footY + 0.25) ?? 0;
+    stepJump(dt, ground);
+    camera.position.y = EYE + footY;
+  }
+  composer.render();
+  window.__frames = (window.__frames ?? 0) + 1;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+{
+ "splat": "./bedroom_refined.spz",
+ "flip": false,
+ "fovY": 48,
+ "eyeHeight": 1.421,
+ "walkArea": {
+  "cx": 0,
+  "cz": 0,
+  "rx": 5.2,
+  "rz": 5.2,
+  "margin": 0.8
+ },
+ "cameras": [
+  {
+   "position": [
+    2.75749285720363,
+    1.4214689387250103,
+    1.698075186322243
+   ],
+   "quaternion": [
+    -0.009160125711482314,
+    0.6060240795534609,
+    0.006979526617140618,
+    0.7953629318157409
+   ],
+   "tag": "chisel-camera"
+  }
+ ],
+ "blockers": [
+  {
+   "name": "Window Balustrade",
+   "min": [
+    -2.1,
+    -4.83
+   ],
+   "max": [
+    1.6,
+    -4.27
+   ]
+  },
+  {
+   "name": "Gothic Bed",
+   "min": [
+    -3.98,
+    -1.91
+   ],
+   "max": [
+    -0.74,
+    1.03
+   ]
+  },
+  {
+   "name": "Foot Chest",
+   "min": [
+    -1.3,
+    -1.82
+   ],
+   "max": [
+    -0.17,
+    -0.01
+   ]
+  },
+  {
+   "name": "Bedside Table",
+   "min": [
+    -3.36,
+    0.82
+   ],
+   "max": [
+    -2.49,
+    1.69
+   ]
+  },
+  {
+   "name": "Window Side Chair and Table",
+   "min": [
+    -2.04,
+    -3.99
+   ],
+   "max": [
+    -0.84,
+    -3.04
+   ]
+  },
+  {
+   "name": "Writing Desk and Chair",
+   "min": [
+    2.04,
+    -2.16
+   ],
+   "max": [
+    3.45,
+    0.14
+   ]
+  }
+ ]
+}

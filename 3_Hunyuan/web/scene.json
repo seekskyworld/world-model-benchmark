@@ -1,0 +1,49 @@
+{
+ "splat": "./hunyuan.spz",
+ "flip": false,
+ "fovY": 60,
+ "eyeHeight": 0,
+ "walkArea": {
+  "cx": 0,
+  "cz": 0,
+  "rx": 50,
+  "rz": 50,
+  "margin": 0
+ },
+ "cameras": [
+  {
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "quaternion": [
+    0,
+    -0.70711,
+    0,
+    0.70711
+   ],
+   "tag": "hunyuan-origin"
+  }
+ ],
+ "blockers": [],
+ "rotate": [
+  -90,
+  0,
+  0
+ ],
+ "offset": [
+  0,
+  0,
+  0
+ ],
+ "walkFromModel": {
+  "floorY": -2.0,
+  "floorBand": 0.3,
+  "bodyMin": 0.35,
+  "bodyMax": 1.9,
+  "cell": 0.25,
+  "minFloor": 2,
+  "maxBlock": 3
+ }
+}

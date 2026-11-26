@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 World Models vs. Traditional 3D Modeling · Gothic Spire Bedchamber</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; max-width: 960px; margin: 36px auto; padding: 0 20px; line-height: 1.7; color: #1f2328; background: #fff; }
+  .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  h1 { margin: 0 0 6px; }
+  .lang-btn { flex-shrink: 0; border: 1px solid #d0d7de; background: #f6f8fa; color: #1f2328; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .15s; }
+  .lang-btn:hover { background: #eaeef2; }
+  .sub { color: #57606a; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 22px 0; }
+  .card { border: 1px solid #d0d7de; border-radius: 10px; padding: 16px; background: #fafbfc; }
+  .card h2 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 6px 0; font-size: 14px; color: #444; }
+  .card img { width: 100%; border-radius: 6px; margin-bottom: 10px; display: block; }
+  .btn { display: inline-block; margin-top: 8px; margin-right: 8px; padding: 7px 14px; border-radius: 6px; background: #1f2328; color: #fff; text-decoration: none; font-size: 14px; }
+  .btn.sec { background: #eaeef2; color: #1f2328; }
+  video { width: 100%; border-radius: 8px; margin-top: 8px; background: #000; }
+  code { background: #eff1f3; padding: 2px 5px; border-radius: 4px; font-size: 13px; }
+  .ref-box { display: flex; gap: 16px; align-items: center; border: 1px solid #d0d7de; border-radius: 10px; padding: 14px; margin: 18px 0; flex-wrap: wrap; }
+  .ref-box img { width: 220px; border-radius: 6px; }
+  .warn { display: none; background: #fff8c5; border: 1px solid #d4a72c; border-radius: 8px; padding: 12px 16px; margin: 12px 0; font-size: 14px; color: #3d2f00; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <h1 data-i18n="h1">3 World Models vs. Traditional 3D Modeling · Gothic Spire Bedchamber</h1>
+    <button id="langBtn" class="lang-btn" type="button">中文</button>
+  </div>
+
+  <div id="file-warn" class="warn" data-i18n-html="fileWarn">
+    <strong>Notice: Opened directly via <code>file://</code>.</strong> Browser security restrictions block ES Modules and 3D model loading under <code>file://</code>, causing the 3D scenes to stay stuck on "Loading…".<br>
+    Please double-click <code>start.command</code> (macOS) or <code>start_windows.bat</code> (Windows), then visit:
+    <a href="http://127.0.0.1:8796/index.html" style="font-weight:600;color:#0969da">http://127.0.0.1:8796/index.html</a>
+  </div>
+
+  <p class="sub" data-i18n-html="sub">
+    Read the full report in <a href="World_Models_vs_Traditional_3D_Modeling.md" target="_blank"><code>World_Models_vs_Traditional_3D_Modeling.md</code></a> (<a href="World_Models_vs_Traditional_3D_Modeling.zh.md" target="_blank">中文版</a>). Launch the 3 locally playable 3D scenes or watch the Genie 4 playthrough below.
+  </p>
+
+  <div class="ref-box">
+    <img src="reference/reference_image.jpg" alt="Initial Reference Image">
+    <div>
+      <strong data-i18n="refTitle">Shared Benchmark Baseline</strong><br>
+      <span data-i18n="refImgLabel">Reference Image:</span> <a href="reference/reference_image.jpg" target="_blank">reference/reference_image.jpg</a><br>
+      <span data-i18n="refPromptLabel">Prompt:</span> <a href="reference/prompt.txt" target="_blank">reference/prompt.txt</a><br>
+      <span data-i18n-html="controls">Controls: <code>WASD</code> Move · <code>Mouse</code> Look · <code>Shift</code> Sprint · <code>Space</code> High Jump (onto bed) · <code>Esc</code> Exit</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <img src="assets/captures/atlas_01b_bed_window.jpg" alt="Atlas Chisel">
+      <h2 data-i18n="c1Title">1 · World Labs Atlas Chisel</h2>
+      <p data-i18n="c1Desc">Spark 3DGS (31.5 MB refined SPZ). Most photoreal surface materials & lighting with fully closed 360° spatial consistency; spent 10,000 → 443 remaining credits.</p>
+      <a class="btn" href="2_Atlas_Chisel/web/index.html" target="_blank" data-i18n="playBtn">Explore in 3D</a>
+    </div>
+
+    <div class="card">
+      <img src="assets/captures/tripo_01_overview.jpg" alt="Tripo + Opus 5.5">
+      <h2 data-i18n="c2Title">2 · Traditional 3D: ai-modeling (Tripo) + Opus 5.5</h2>
+      <p data-i18n="c2Desc">Three.js true polygonal mesh (62 MB GLB). 12 isolated furniture models + Blender assembly, live flickering candlelight shadows, 100% rigid-body editable assets.</p>
+      <a class="btn" href="1_Tripo/web/index.html" target="_blank" data-i18n="playBtn">Explore in 3D</a>
+    </div>
+
+    <div class="card">
+      <img src="assets/captures/hunyuan_01_overview.jpg" alt="Tencent Hunyuan World 2.1">
+      <h2 data-i18n="c3Title">3 · Tencent Hunyuan World 2.1</h2>
+      <p data-i18n="c3Desc">Spark 3DGS (14 MB / ~850k splats). Generated via Panorama-to-World after two Step2/2 timeouts; 4 official export formats, but close-up & turnaround quality look rough.</p>
+      <a class="btn" href="3_Hunyuan/web/index.html" target="_blank" data-i18n="playBtn">Explore in 3D</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="c4Title">4 · Google Project Genie (Genie 4) Playthrough Recording</h2>
+    <p data-i18n-html="c4Desc">Near 1:1 reference fidelity walking forward with live rain & ambient cello audio, but turning right from <code>00:46</code> onward forgets the bed and stained-glass window into a repeating gallery loop; no 3D asset export.</p>
+    <video controls preload="metadata" poster="assets/captures/genie4_01_overview.jpg">
+      <source src="4_Google_Genie4/Genie4_vido.mp4" type="video/mp4">
+    </video>
+    <div style="margin-top:8px">
+      <a class="btn" href="https://labs.google/fx/projectgenie/tools/projectgenie/e?experienceId=ebc70cf0-90a5-469b-aeb3-e82664f282af" target="_blank" rel="noopener" data-i18n="genieOnline">Open Google Online Play Link</a>
+      <a class="btn sec" href="4_Google_Genie4/Genie4_vido.mp4" target="_blank" data-i18n="genieLocal">Open Local MP4</a>
+    </div>
+  </div>
+
+<script>
+const I18N = {
+  en: {
+    pageTitle: "3 World Models vs. Traditional 3D Modeling · Gothic Spire Bedchamber",
+    toggleLabel: "中文",
+    h1: "3 World Models vs. Traditional 3D Modeling · Gothic Spire Bedchamber",
+    fileWarn: '<strong>Notice: Opened directly via <code>file://</code>.</strong> Browser security restrictions block ES Modules and 3D model loading under <code>file://</code>, causing the 3D scenes to stay stuck on "Loading…".<br>Please double-click <code>start.command</code> (macOS) or <code>start_windows.bat</code> (Windows), then visit: <a href="http://127.0.0.1:8796/index.html" style="font-weight:600;color:#0969da">http://127.0.0.1:8796/index.html</a>',
+    sub: 'Read the full report in <a href="World_Models_vs_Traditional_3D_Modeling.md" target="_blank"><code>World_Models_vs_Traditional_3D_Modeling.md</code></a> (<a href="World_Models_vs_Traditional_3D_Modeling.zh.md" target="_blank">中文版</a>). Launch the 3 locally playable 3D scenes or watch the Genie 4 playthrough below.',
+    refTitle: "Shared Benchmark Baseline",
+    refImgLabel: "Reference Image:",
+    refPromptLabel: "Prompt:",
+    controls: "Controls: <code>WASD</code> Move · <code>Mouse</code> Look · <code>Shift</code> Sprint · <code>Space</code> High Jump (onto bed) · <code>Esc</code> Exit",
+    c1Title: "1 · World Labs Atlas Chisel",
+    c1Desc: "Spark 3DGS (31.5 MB refined SPZ). Most photoreal surface materials & lighting with fully closed 360° spatial consistency; spent 10,000 → 443 remaining credits.",
+    c2Title: "2 · Traditional 3D: ai-modeling (Tripo) + Opus 5.5",
+    c2Desc: "Three.js true polygonal mesh (62 MB GLB). 12 isolated furniture models + Blender assembly, live flickering candlelight shadows, 100% rigid-body editable assets.",
+    c3Title: "3 · Tencent Hunyuan World 2.1",
+    c3Desc: "Spark 3DGS (14 MB / ~850k splats). Generated via Panorama-to-World after two Step2/2 timeouts; 4 official export formats, but close-up & turnaround quality look rough.",
+    c4Title: "4 · Google Project Genie (Genie 4) Playthrough Recording",
+    c4Desc: "Near 1:1 reference fidelity walking forward with live rain & ambient cello audio, but turning right from <code>00:46</code> onward forgets the bed and stained-glass window into a repeating gallery loop; no 3D asset export.",
+    playBtn: "Explore in 3D",
+    genieOnline: "Open Google Online Play Link",
+    genieLocal: "Open Local MP4"
+  },
+  zh: {
+    pageTitle: "世界模型三方实测和传统建模对比 · 哥特塔顶卧室",
+    toggleLabel: "EN",
+    h1: "世界模型三方实测和传统建模对比 · 哥特塔顶卧室",
+    fileWarn: '<strong>提示：您当前是通过本地文件（<code>file://</code>）直接打开的。</strong>浏览器安全策略会拦截 <code>file://</code> 下的 3D 网页模块与模型加载，导致三个 3D 网页一直停在「加载中…」。<br>请双击目录里的 <code>start.command</code>（macOS）或 <code>start_windows.bat</code>（Windows）启动本地服务，或直接访问：<a href="http://127.0.0.1:8796/index.html" style="font-weight:600;color:#0969da">http://127.0.0.1:8796/index.html</a>',
+    sub: '详细图文对比报告请阅读 <a href="World_Models_vs_Traditional_3D_Modeling.zh.md" target="_blank"><code>World_Models_vs_Traditional_3D_Modeling.zh.md</code></a>（<a href="World_Models_vs_Traditional_3D_Modeling.md" target="_blank">English</a>）。下方可直接体验 3 个本地 3D 网页与 Genie 4 游玩录屏。',
+    refTitle: "统一测试基准",
+    refImgLabel: "参考图：",
+    refPromptLabel: "提示词：",
+    controls: "网页操作：<code>WASD</code> 走动 · <code>鼠标</code> 转头 · <code>Shift</code> 跑 · <code>空格</code> 高跳（可跳上床） · <code>Esc</code> 退出",
+    c1Title: "1 · World Labs Atlas Chisel",
+    c1Desc: "Spark 3DGS（31.5 MB refined SPZ）。质感最接近照片级，360° 空间闭合一致；本次 10,000 积分用至余 443。",
+    c2Title: "2 · 传统建模：ai-modeling（Tripo）+ Opus 5.5",
+    c2Desc: "Three.js 真 Mesh（62 MB GLB）。12 件独立建模 + Blender 拼装，实时烛光阴影，100% 刚体闭合可二次编辑。",
+    c3Title: "3 · 腾讯混元 World 2.1",
+    c3Desc: "Spark 3DGS（14 MB / 约 85 万点）。全景图生，官方支持 4 种导出格式；远看尚可，导出近看与转身偏粗糙。",
+    c4Title: "4 · Google Project Genie（Genie 4）游玩录屏对比",
+    c4Desc: "起点与走近彩窗精细度极高且自带大提琴雨声配乐，但 <code>00:46</code> 起持续右转后遗忘原大床与彩窗，回头一致性失效；不支持导出 3D 资产。",
+    playBtn: "进入 3D 游玩",
+    genieOnline: "打开 Google 在线游玩链接",
+    genieLocal: "直接打开本地 MP4"
+  }
+};
+
+function getInitialLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "zh" || q === "en") return q;
+  try {
+    const saved = localStorage.getItem("wmc_lang");
+    if (saved === "zh" || saved === "en") return saved;
+  } catch {}
+  return "en";
+}
+
+let currentLang = getInitialLang();
+function applyLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  const dict = I18N[lang];
+  document.title = dict.pageTitle;
+  document.getElementById("langBtn").textContent = dict.toggleLabel;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k] != null) el.textContent = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const k = el.getAttribute("data-i18n-html");
+    if (dict[k] != null) el.innerHTML = dict[k];
+  });
+  try { localStorage.setItem("wmc_lang", lang); } catch {}
+}
+
+document.getElementById("langBtn").addEventListener("click", () => {
+  applyLang(currentLang === "en" ? "zh" : "en");
+});
+if (location.protocol === "file:") document.getElementById("file-warn").style.display = "block";
+applyLang(currentLang);
+</script>
+</body>
+</html>

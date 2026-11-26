@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gothic Spire Bedchamber · World Labs Atlas Chisel · Interactive</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: system-ui, sans-serif; }
+  #hint { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #fff; background: rgba(0,0,0,.65);
+          padding: 18px 24px; border-radius: 10px; text-align: center; line-height: 1.7; cursor: pointer; z-index: 10; }
+  #status { position: fixed; left: 12px; bottom: 10px; color: #ddd; font-size: 12px; text-shadow: 0 0 3px #000; z-index: 10; }
+  #cross { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: rgba(255,255,255,.7); pointer-events: none; }
+  #langBtn { position: fixed; top: 14px; right: 16px; z-index: 20; border: 1px solid rgba(255,255,255,.3); background: rgba(0,0,0,.55);
+             color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer; backdrop-filter: blur(6px); }
+  #langBtn:hover { background: rgba(0,0,0,.8); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/",
+  "@sparkjsdev/spark": "./node_modules/@sparkjsdev/spark/dist/spark.module.js"
+} }
+</script>
+</head>
+<body>
+<div id="cross"></div>
+<button id="langBtn" type="button">中文</button>
+<div id="hint">Click to Explore<br>W A S D Move · Mouse Look · Shift Sprint · Space High Jump (onto bed) · Esc Exit</div>
+<div id="status">Loading…</div>
+<script>
+const __T = {
+  en: {
+    title: "Gothic Spire Bedchamber · World Labs Atlas Chisel · Interactive",
+    btn: "中文",
+    hint: "Click to Explore<br>W A S D Move · Mouse Look · Shift Sprint · Space High Jump (onto bed) · Esc Exit",
+    loading: "Loading…",
+    fileStatus: "Cannot load 3D model over file://",
+    fileHint: "Cannot open HTML directly via double-click (browsers block 3D model loading under file://).<br><br>Double-click <code>start.command</code> (macOS) or <code>start_windows.bat</code> (Windows) in the root folder,<br>then open: <a href='http://127.0.0.1:8796/2_Atlas_Chisel/web/index.html' style='color:#7dd3fc'>http://127.0.0.1:8796/2_Atlas_Chisel/web/index.html</a>"
+  },
+  zh: {
+    title: "哥特塔顶卧室 · World Labs Atlas Chisel · 试玩",
+    btn: "EN",
+    hint: "点击开始<br>W A S D 走动 · 鼠标转头 · Shift 跑 · 空格 高跳（可上床） · Esc 退出",
+    loading: "加载中…",
+    fileStatus: "无法在 file:// 下加载模型",
+    fileHint: "无法直接双击 HTML 打开（浏览器会拦截 file:// 下的 3D 模型加载）<br><br>请双击根目录 <code>start.command</code>（Windows 用 <code>start_windows.bat</code>）启动本地服务，<br>然后访问：<a href='http://127.0.0.1:8796/2_Atlas_Chisel/web/index.html' style='color:#7dd3fc'>http://127.0.0.1:8796/2_Atlas_Chisel/web/index.html</a>"
+  }
+};
+window.__lang = (() => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "zh" || q === "en") return q;
+  try { const s = localStorage.getItem("wmc_lang"); if (s === "zh" || s === "en") return s; } catch {}
+  return "en";
+})();
+window.__applyLang = function(lang) {
+  window.__lang = lang;
+  document.documentElement.lang = lang;
+  const d = __T[lang];
+  document.title = d.title;
+  const btn = document.getElementById("langBtn");
+  if (btn) btn.textContent = d.btn;
+  const hint = document.getElementById("hint");
+  const st = document.getElementById("status");
+  if (location.protocol === "file:") {
+    if (st) st.textContent = d.fileStatus;
+    if (hint) hint.innerHTML = d.fileHint;
+  } else {
+    if (hint) hint.innerHTML = d.hint;
+    if (st && st.textContent) st.textContent = d.loading;
+  }
+  try { localStorage.setItem("wmc_lang", lang); } catch {}
+};
+document.getElementById("langBtn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  window.__applyLang(window.__lang === "en" ? "zh" : "en");
+});
+window.__applyLang(window.__lang);
+</script>
+<script type="module">
+import * as THREE from "three";
+import { SparkRenderer, SplatMesh } from "@sparkjsdev/spark";
+
+const params = new URLSearchParams(location.search);
+const cfg = await (await fetch("./scene.json")).json();
+
+const renderer = new THREE.WebGLRenderer({ antialias: false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(cfg.fovY, innerWidth / innerHeight, 0.05, 500);
+scene.add(new SparkRenderer({ renderer }));
+
+const status = document.getElementById("status");
+const splats = new SplatMesh({ url: cfg.splat, onLoad: () => { status.textContent = ""; window.__loaded = true; } });
+if (cfg.flip) splats.quaternion.set(1, 0, 0, 0);
+scene.add(splats);
+
+// 起点：原图机位，或 ?cam=i 跳到第 i 个输入机位（用于对照）
+const cams = cfg.cameras;
+const start = cams[Number(params.get("cam") ?? 0)] ?? cams[0];
+camera.position.fromArray(start.position);
+camera.quaternion.fromArray(start.quaternion);
+// ?at=x,z,朝向度数：从任意位置看（检查用）
+if (params.has("at")) {
+  const [x, z, deg] = params.get("at").split(",").map(Number);
+  camera.position.set(x, cfg.eyeHeight, z);
+  camera.quaternion.setFromEuler(new THREE.Euler(0, deg * Math.PI / 180, 0, "YXZ"));
+}
+const euler = new THREE.Euler().setFromQuaternion(camera.quaternion, "YXZ");
+let yaw = euler.y, pitch = euler.x;
+const eye = cfg.eyeHeight;
+const review = params.has("cam") || params.has("at");
+
+// 可走范围：场地椭圆（世界坐标，内缩 margin）
+const area = cfg.walkArea;
+function clampToArea(p) {
+  const dx = (p.x - area.cx) / (area.rx - area.margin), dz = (p.z - area.cz) / (area.rz - area.margin);
+  const r = Math.hypot(dx, dz);
+  if (r > 1) { p.x = area.cx + dx / r * (area.rx - area.margin); p.z = area.cz + dz / r * (area.rz - area.margin); }
+}
+
+const keys = new Set();
+addEventListener("keydown", e => keys.add(e.code));
+addEventListener("keyup", e => keys.delete(e.code));
+const hint = document.getElementById("hint");
+if (review) hint.remove();
+hint?.addEventListener("click", () => renderer.domElement.requestPointerLock());
+document.addEventListener("pointerlockchange", () => {
+  if (hint) hint.style.display = document.pointerLockElement ? "none" : "";
+});
+addEventListener("mousemove", e => {
+  if (document.pointerLockElement !== renderer.domElement) return;
+  yaw -= e.movementX * 0.0022;
+  pitch = Math.max(-1.4, Math.min(1.4, pitch - e.movementY * 0.0022));
+});
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+
+// 跳跃：空格高跳，可跳上床尾箱和大床
+const JUMP_SCALE = 1.42;   // 视线离地高度（场景单位）
+const GRAVITY = 9.8 * JUMP_SCALE / 1.6, JUMP_V = Math.sqrt(2 * GRAVITY * 0.85 * JUMP_SCALE);
+let footY = 0, jumpV = 0;
+
+// 区分可跳上的家具（床、床尾箱）与常规障碍物
+const climbDefs = (cfg.blockers ?? [])
+  .filter(b => /bed|chest/i.test(b.name))
+  .map(b => ({ ...b, topY: /chest/i.test(b.name) ? 0.72 : 0.85 }));
+const solidDefs = (cfg.blockers ?? []).filter(b => !/bed|chest/i.test(b.name));
+
+function getSupportY(x, z, foot) {
+  if (solidDefs.some(b => x > b.min[0] - 0.3 && x < b.max[0] + 0.3 && z > b.min[1] - 0.3 && z < b.max[1] + 0.3)) return null;
+  let surf = 0;
+  for (const c of climbDefs) {
+    if (x > c.min[0] - 0.18 && x < c.max[0] + 0.18 && z > c.min[1] - 0.18 && z < c.max[1] + 0.18) {
+      if (foot < c.topY - 0.18) return null;
+      if (c.topY > surf) surf = c.topY;
+    }
+  }
+  return surf;
+}
+
+addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  const ground = getSupportY(camera.position.x, camera.position.z, footY + 0.25) ?? 0;
+  if (footY <= ground + 0.03 && jumpV <= 0) jumpV = JUMP_V;
+});
+function stepJump(dt, ground) {
+  if (footY > ground || jumpV > 0) {
+    jumpV -= GRAVITY * dt;
+    footY += jumpV * dt;
+    if (footY <= ground) { footY = ground; jumpV = 0; }
+  } else if (footY < ground) {
+    footY = ground;
+    jumpV = 0;
+  }
+}
+window.__cam = camera;
+window.__getFootY = () => footY;
+const clock = new THREE.Clock();
+const fwd = new THREE.Vector3(), right = new THREE.Vector3();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (!review) {
+    camera.quaternion.setFromEuler(new THREE.Euler(pitch, yaw, 0, "YXZ"));
+    const speed = (keys.has("ShiftLeft") || keys.has("ShiftRight") ? 3.2 : 1.6) * dt;
+    fwd.set(-Math.sin(yaw), 0, -Math.cos(yaw));
+    right.set(Math.cos(yaw), 0, -Math.sin(yaw));
+    const prev = camera.position.clone();
+    if (keys.has("KeyW")) camera.position.addScaledVector(fwd, speed);
+    if (keys.has("KeyS")) camera.position.addScaledVector(fwd, -speed);
+    if (keys.has("KeyD")) camera.position.addScaledVector(right, speed);
+    if (keys.has("KeyA")) camera.position.addScaledVector(right, -speed);
+    clampToArea(camera.position);
+    if (getSupportY(camera.position.x, camera.position.z, footY) === null) {
+      if (getSupportY(camera.position.x, prev.z, footY) !== null) camera.position.z = prev.z;
+      else if (getSupportY(prev.x, camera.position.z, footY) !== null) camera.position.x = prev.x;
+      else camera.position.copy(prev);
+    }
+    const ground = getSupportY(camera.position.x, camera.position.z, footY + 0.25) ?? 0;
+    stepJump(dt, ground);
+    camera.position.y = eye + footY;
+  }
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
