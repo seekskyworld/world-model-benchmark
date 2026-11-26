@@ -2,6 +2,7 @@
 
 # 世界模型三方实测和传统建模对比 · 哥特塔顶卧室
 
+- **在线试玩网页（GitHub Pages）**：<https://seekskyworld.github.io/world-model-benchmark/>（默认英文，右上角支持一键切换 **EN / 中文**）
 - **核心报告**：[`World_Models_vs_Traditional_3D_Modeling.zh.md`](World_Models_vs_Traditional_3D_Modeling.zh.md)（[English](World_Models_vs_Traditional_3D_Modeling.md)）——所有图片、视频、HTML 网页、模型目录均使用相对链接，可直接整体打包成压缩包分享。
 - **本地游玩入口**：双击 [`start.command`](start.command)（macOS）或 [`start_windows.bat`](start_windows.bat)（Windows），或运行 `python3 -m http.server 8796 --bind 127.0.0.1` 后访问 `http://127.0.0.1:8796/index.html`。所有 HTML 页面默认英文，右上角提供 **EN / 中文** 一键切换。
 

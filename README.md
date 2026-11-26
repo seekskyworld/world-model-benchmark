@@ -2,6 +2,7 @@
 
 # 3 World Models vs. Traditional 3D Modeling · Gothic Spire Bedchamber
 
+- **Live Playable 3D Demos (GitHub Pages):** <https://seekskyworld.github.io/world-model-benchmark/> (English default with top-right **EN / 中文** switch)
 - **Full Comparison Report:** [`World_Models_vs_Traditional_3D_Modeling.md`](World_Models_vs_Traditional_3D_Modeling.md) ([中文版](World_Models_vs_Traditional_3D_Modeling.zh.md)) — all images, video, HTML pages, and model folders use relative links for easy zip packaging.
 - **Local Interactive Hub:** Double-click [`start.command`](start.command) (macOS) or [`start_windows.bat`](start_windows.bat) (Windows), or run `python3 -m http.server 8796 --bind 127.0.0.1` and open `http://127.0.0.1:8796/index.html`. All HTML pages default to English with an **EN / 中文** switch in the top-right corner.
 

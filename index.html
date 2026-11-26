@@ -87,13 +87,21 @@
   </div>
 
 <script>
+const IS_GH_PAGES = location.hostname.endsWith("github.io");
+const REPORT_EN_URL = IS_GH_PAGES
+  ? "https://github.com/seekskyworld/world-model-benchmark/blob/main/World_Models_vs_Traditional_3D_Modeling.md"
+  : "World_Models_vs_Traditional_3D_Modeling.md";
+const REPORT_ZH_URL = IS_GH_PAGES
+  ? "https://github.com/seekskyworld/world-model-benchmark/blob/main/World_Models_vs_Traditional_3D_Modeling.zh.md"
+  : "World_Models_vs_Traditional_3D_Modeling.zh.md";
+
 const I18N = {
   en: {
     pageTitle: "3 World Models vs. Traditional 3D Modeling · Gothic Spire Bedchamber",
     toggleLabel: "中文",
     h1: "3 World Models vs. Traditional 3D Modeling · Gothic Spire Bedchamber",
     fileWarn: '<strong>Notice: Opened directly via <code>file://</code>.</strong> Browser security restrictions block ES Modules and 3D model loading under <code>file://</code>, causing the 3D scenes to stay stuck on "Loading…".<br>Please double-click <code>start.command</code> (macOS) or <code>start_windows.bat</code> (Windows), then visit: <a href="http://127.0.0.1:8796/index.html" style="font-weight:600;color:#0969da">http://127.0.0.1:8796/index.html</a>',
-    sub: 'Read the full report in <a href="World_Models_vs_Traditional_3D_Modeling.md" target="_blank"><code>World_Models_vs_Traditional_3D_Modeling.md</code></a> (<a href="World_Models_vs_Traditional_3D_Modeling.zh.md" target="_blank">中文版</a>). Launch the 3 locally playable 3D scenes or watch the Genie 4 playthrough below.',
+    sub: `Read the full report in <a href="${REPORT_EN_URL}" target="_blank" rel="noopener"><code>World_Models_vs_Traditional_3D_Modeling.md</code></a> (<a href="${REPORT_ZH_URL}" target="_blank" rel="noopener">中文版</a>) · <a href="https://github.com/seekskyworld/world-model-benchmark" target="_blank" rel="noopener">GitHub Repo</a>. Launch the 3 playable 3D scenes or watch the Genie 4 playthrough below.`,
     refTitle: "Shared Benchmark Baseline",
     refImgLabel: "Reference Image:",
     refPromptLabel: "Prompt:",
@@ -115,7 +123,7 @@ const I18N = {
     toggleLabel: "EN",
     h1: "世界模型三方实测和传统建模对比 · 哥特塔顶卧室",
     fileWarn: '<strong>提示：您当前是通过本地文件（<code>file://</code>）直接打开的。</strong>浏览器安全策略会拦截 <code>file://</code> 下的 3D 网页模块与模型加载，导致三个 3D 网页一直停在「加载中…」。<br>请双击目录里的 <code>start.command</code>（macOS）或 <code>start_windows.bat</code>（Windows）启动本地服务，或直接访问：<a href="http://127.0.0.1:8796/index.html" style="font-weight:600;color:#0969da">http://127.0.0.1:8796/index.html</a>',
-    sub: '详细图文对比报告请阅读 <a href="World_Models_vs_Traditional_3D_Modeling.zh.md" target="_blank"><code>World_Models_vs_Traditional_3D_Modeling.zh.md</code></a>（<a href="World_Models_vs_Traditional_3D_Modeling.md" target="_blank">English</a>）。下方可直接体验 3 个本地 3D 网页与 Genie 4 游玩录屏。',
+    sub: `详细图文对比报告请阅读 <a href="${REPORT_ZH_URL}" target="_blank" rel="noopener"><code>World_Models_vs_Traditional_3D_Modeling.zh.md</code></a>（<a href="${REPORT_EN_URL}" target="_blank" rel="noopener">English</a>）· <a href="https://github.com/seekskyworld/world-model-benchmark" target="_blank" rel="noopener">GitHub 仓库</a>。下方可直接体验 3 个 3D 网页与 Genie 4 游玩录屏。`,
     refTitle: "统一测试基准",
     refImgLabel: "参考图：",
     refPromptLabel: "提示词：",
